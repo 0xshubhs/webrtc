@@ -24,7 +24,9 @@ export function MeetingPage() {
     const roomId = params.roomId;
 
     useEffect(() => {
-      const s = socketIO.connect("https://webrtc-api-olive.vercel.app/");
+      const s = socketIO.connect(
+        import.meta.env.VITE_SIGNALING_URL || "http://localhost:3001"
+      );
       s.on("connect", () => {
         setSocket(s);
         s.emit("join", {
@@ -39,7 +41,7 @@ export function MeetingPage() {
             setVideoStream(stream);
           });
 
-        s.on("localDescriptio", async ({ description }) => {
+        s.on("localDescription", async ({ description }) => {
           // Receiving video -
           console.log({ description });
           pc.setRemoteDescription(description);
